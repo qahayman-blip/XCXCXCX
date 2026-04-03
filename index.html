@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>اختبار الأحياء · الوحدة السابعة · الجهاز الهضمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, system-ui, sans-serif; }
+        body { background: linear-gradient(145deg, #1e2f5a 0%, #0f2a3f 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 24px 16px; }
+        .quiz-container { max-width: 950px; width: 100%; background: #ffffffef; backdrop-filter: blur(2px); border-radius: 48px; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.4); overflow: hidden; }
+        .header { background: linear-gradient(115deg, #1e3a5f 0%, #2b4f6e 40%, #bc5a2c 80%, #e67e22 100%); padding: 18px 20px; text-align: center; border-bottom: 4px solid #ffbf69; }
+        .header h1 { font-size: 2rem; font-weight: 800; color: #fff6e0; text-shadow: 2px 2px 0 #a03e1a; }
+        .header-icons { display: flex; justify-content: center; gap: 28px; margin-top: 12px; }
+        .header-icons i { font-size: 1.5rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+        .header p { color: #ffefcf; font-weight: 500; margin-top: 12px; background: rgba(0,0,0,0.25); display: inline-block; padding: 4px 20px; border-radius: 60px; }
+        .settings-bar { background: #eef2f9; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px; padding: 14px 16px; border-bottom: 2px solid #f3bc6e; }
+        .settings-item { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; color: #2c3e4e; }
+        .settings-item i { font-size: 1.3rem; color: #c4450c; }
+        .settings-item select, .toggle-switch { background: white; border: 1px solid #d98e3a; border-radius: 60px; padding: 6px 12px; font-weight: bold; cursor: pointer; }
+        .toggle-switch { display: flex; align-items: center; gap: 8px; }
+        .toggle-switch input { accent-color: #e67e22; width: 34px; }
+        .nav-tabs { display: flex; background: #fcf9f0; border-bottom: 2px solid #ffcf9a; }
+        .nav-tab { flex: 1; text-align: center; padding: 14px 0; font-weight: 700; color: #5f4c2b; cursor: pointer; background: #fff5e6; border-bottom: 3px solid transparent; }
+        .nav-tab.active { color: #c95a0f; border-bottom: 3px solid #e67e22; background: #fff9ef; }
+        .content-panel { background: #fefdf7; padding: 22px 20px 30px; min-height: 550px; }
+        .question-counter { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px dashed #e0b074; margin-bottom: 12px; font-weight: 600; }
+        .difficulty-badge { background: #f1dbc0; padding: 5px 14px; border-radius: 40px; color: #a5581a; font-size: 0.7rem; }
+        .question-text { background: #ffffff; padding: 20px; border-radius: 32px; box-shadow: 0 6px 0 #e0c8a8; border: 1px solid #f2c98b; font-size: 1.1rem; font-weight: 600; line-height: 1.5; margin-bottom: 15px; }
+        .question-figure { text-align: center; margin: 15px 0; background: #faf3e4; padding: 12px; border-radius: 28px; border: 1px solid #e7cba5; }
+        .figure-img { max-width: 100%; border-radius: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin: 10px 0; }
+        .fig-desc { font-size: 0.8rem; color: #7a5a3a; margin-top: 6px; }
+        .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 24px 0 20px; }
+        .option-btn { background: #f2efe7; border: 2px solid #e1b577; color: #2c3e2f; padding: 12px 8px; border-radius: 60px; font-weight: 600; text-align: center; cursor: pointer; box-shadow: 0 3px 0 #bfa06b; transition: 0.1s; }
+        .option-btn.selected { background: #f3b268; border-color: #d35400; color: white; box-shadow: 0 0 0 2px #f7bc6c; }
+        .answer-box { background: #fef3e0; border-right: 10px solid #e67e22; border-radius: 28px; padding: 18px; margin: 18px 0; }
+        .answer-box.correct { border-right-color: #2ecc71; background: #e6f7ec; }
+        .answer-box.wrong { border-right-color: #e74c3c; background: #ffe7e5; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 28px; }
+        .nav-btn { background: #dfc9aa; border: none; padding: 12px 28px; border-radius: 60px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #a98154; }
+        .stats-card { background: #fcf8f0; border-radius: 32px; padding: 28px; border: 1px solid #e2bc84; }
+        .stat-row { display: flex; justify-content: space-between; padding: 15px; font-size: 1.2rem; border-bottom: 1px solid #efd5b5; }
+        .social-links { display: flex; justify-content: center; gap: 35px; margin: 35px 0 15px; }
+        .social-link { font-size: 2rem; color: #b75f2a; }
+        .footer-note { text-align: center; font-size: 0.75rem; color: #a57748; }
+        @media (max-width: 560px) { .options-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <h1><i class="fas fa-stomach"></i> الجهاز الهضمي <i class="fas fa-dna"></i></h1>
+        <div class="header-icons">
+            <i class="fas fa-stomach"></i><i class="fas fa-microscope"></i><i class="fas fa-dna"></i><i class="fas fa-heartbeat"></i>
+        </div>
+        <p>الوحدة السابعة · الهضم والامتصاص · اختبار تفاعلي مع الأشكال</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="settings-item"><i class="fas fa-list-ol"></i><select id="questionCountSelect"><option value="12">12 سؤالاً</option><option value="15" selected>15 سؤالاً</option></select></div>
+        <div class="settings-item"><i class="fas fa-hourglass-half"></i><select id="timeLimitSelect"><option value="0">⏳ غير محدود</option><option value="45" selected>45 دقيقة</option></select></div>
+        <div class="settings-item"><i class="fas fa-chart-line"></i><select id="difficultySelect"><option value="mixed" selected>🌓 متنوع</option></select></div>
+        <div class="settings-item"><i class="fas fa-bolt"></i><div class="toggle-switch"><span>تغذية فورية</span><input type="checkbox" id="instantAnswerToggle" checked></div></div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen-alt"></i> الاختبار</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-simple"></i> الإحصائيات</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> إعدادات</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <div id="examPanel"></div>
+        <div id="statsPanel" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // بنك الأسئلة الكامل - كل سؤال له صورته الخاصة
+    // --------------------------------------------------------------
+    const FULL_QUESTION_SET = [
+        // ===== السؤال 8 =====
+        {
+            text: "اعتماداً على الشكل المجاور، رقم الجزء الذي يحوي على الرباط المنجلي:",
+            options: ["(1)", "(2)", "(3)", "(4)"],
+            answer: "(1)",
+            level: "medium",
+            figure: true,
+            imageHtml: `<a href="https://imgbb.com/"><img src="https://i.ibb.co/vCps1QqQ/8-1.png" alt="الشكل 8" class="figure-img" border="0"></a>
+                        <div class="fig-desc">الشكل رقم 8: رسم تخطيطي للجهاز الهضمي والكبد (الأرقام 1-5)</div>`,
+            explanation: "الرباط المنجلي (Falciform ligament) يظهر في التشريح كغشاء يربط الكبد بجدار البطن الأمامي، وعادةً ما يُرقم بالجزء (1) في المخططات التشريحية للكبد."
+        },
+        // ===== السؤال 9 =====
+        {
+            text: "الجزء المشار إليه بالرقم (5) في الشكل المجاور يمثل:",
+            options: ["الاثنا عشر", "القولون", "الصائم", "اللفائفي"],
+            answer: "الاثنا عشر",
+            level: "medium",
+            figure: true,
+            imageHtml: `<a href="https://imgbb.com/"><img src="https://i.ibb.co/JwVqc8qx/9.png" alt="الشكل 9" class="figure-img" border="0"></a>
+                        <div class="fig-desc">الشكل رقم 9: يُظهر الأجزاء المختلفة من الأمعاء (الرقم 5)</div>`,
+            explanation: "في المخططات التشريحية للجهاز الهضمي العلوي، الرقم (5) غالباً ما يشير إلى الاثنا عشر (Duodenum) الذي يتبع المعدة مباشرة."
+        },
+        // ===== السؤال 10 =====
+        {
+            text: "مرض اصفرار لون الجلد (اليرقان) قد يرتبط بانْسداد واحدة من الأجزاء التالية (اعتماداً على الشكل):",
+            options: ["(1)", "(2)", "(3)", "(4)"],
+            answer: "(4)",
+            level: "medium",
+            figure: true,
+            imageHtml: `<a href="https://imgbb.com/"><img src="https://i.ibb.co/S7KZ047v/10.png" alt="الشكل 10" class="figure-img" border="0"></a>
+                        <div class="fig-desc">الشكل رقم 10: يُظهر القنوات الصفراوية والمرارة</div>`,
+            explanation: "اليرقان الانسدادي يحدث بسبب انسداد القناة الصفراوية المشتركة. في الشكل، الرقم (4) يشير عادةً إلى القناة الصفراوية أو منطقة ارتباطها بالكبد."
+        },
+        // ===== السؤال 11 =====
+        {
+            text: "الشكل التالي يُبَيِّن نشاط إنديزم الببسين في هضم البروتين، أُرتب الأنابيب بحسب كمية الهضم من الأكثر إلى الأقل (الإجابة من اليمين إلى اليسار):",
+            options: ["(أ، ب، ج)", "(ب، أ، ج)", "(ب، ج، أ)", "(ج، ب، أ)"],
+            answer: "(ب، أ، ج)",
+            level: "medium",
+            figure: true,
+            imageHtml: `<a href="https://imgbb.com/"><img src="https://i.ibb.co/BHShJN3p/11.png" alt="شكل السؤال 11" class="figure-img" border="0"></a>
+                        <div class="fig-desc">الشكل يوضح ثلاثة أنابيب (أ، ب، ج) ونشاط الببسين تحت ظروف مختلفة</div>`,
+            explanation: "بحسب نشاط الببسين: الأنبوب (ب) أعلى هضم، يليه (أ) ثم (ج) بسبب اختلاف الأس الهيدروجيني أو درجة الحرارة."
+        },
+        // ===== السؤال 12 (السؤال 13 في الترقيم الأصلي) =====
+        {
+            text: "اعتمادًا على الشكل المجاور، إلى ماذا تُشير الآلية المُشار إليها بالشكل، والمادة المُستخدمة المُشار إليها بالرمز (أ)، وأين يتم تخزينها (المادة أ) على الترتيب؟",
+            options: ["استحالب الدهون، التربسين، البنكرياس", "استكمال هضم الكربوهيدرات، الأميلاز، البنكرياس", "استحالب الدهون، العصارة الصفراوية، الكبد", "استحالب الدهون، العصارة الصفراوية، المرارة"],
+            answer: "استحالب الدهون، العصارة الصفراوية، المرارة",
+            level: "medium",
+            figure: true,
+            imageHtml: `<a href="https://imgbb.com/"><img src="https://i.ibb.co/dwkDDrcp/13.png" alt="شكل السؤال 13" class="figure-img" border="0"></a>
+                        <div class="fig-desc">الرسم يوضح استحلاب الدهون، والمادة (أ) ترمز للعصارة الصفراوية</div>`,
+            explanation: "العصارة الصفراوية تقوم باستحلاب الدهون، تُنتج في الكبد وتُخزن في المرارة."
+        },
+        // ===== باقي الأسئلة (12 الأصلي، 14، 15، 16، 17، 18، 19، 20) =====
+        {
+            text: "إذا كان معدل مكوث الطعام في القناة الهضمية هو (28) ساعة، ومعدل مكوث الطعام في الأمعاء الدقيقة هو (5) ساعات، فما النسبة المئوية للزمن الذي مكث فيه الطعام داخل الأمعاء الدقيقة من إجمالي مدّة عملية الهضم؟",
+            options: ["43%", "33.4%", "24.2%", "17.86%"],
+            answer: "17.86%",
+            level: "easy",
+            explanation: "(5 ÷ 28) × 100 = 17.857% ≈ 17.86%"
+        },
+        {
+            text: "واحدة من الآتية ليست من مكوّنات الأمعاء الغليظة:",
+            options: ["القولون", "الزائدة الدودية", "اللفائفي", "المستقيم"],
+            answer: "اللفائفي",
+            level: "easy",
+            explanation: "اللفائفي هو جزء من الأمعاء الدقيقة، وليس الغليظة."
+        },
+        {
+            text: "واحدة من المواد التالية لا يحدث لها امتصاص من الأمعاء الغليظة:",
+            options: ["الماء", "الأملاح", "البروتينات", "الفيتامينات"],
+            answer: "البروتينات",
+            level: "easy",
+            explanation: "البروتينات يتم امتصاصها بشكل رئيسي في الأمعاء الدقيقة."
+        },
+        {
+            text: "أيّ النّاشيات التالية من البكتيريا التي تُعدّ مثالاً على البروبايوتك الموجودة في أمعاء الإنسان؟",
+            options: ["Escherichia coli", "العصيات اللبنية، وبكتيريا البفيذو", "بكتيريا البفيذو, Escherichia coli", "السالمنيا، العصيات اللبنية"],
+            answer: "العصيات اللبنية، وبكتيريا البفيذو",
+            level: "medium",
+            explanation: "البروبايوتك النافعة مثل Lactobacillus و Bifidobacterium."
+        },
+        {
+            text: "واحدة من الآتية ليست من أعراض مرض اصفرار الجلد (البرقان):",
+            options: ["ألم في البطن", "التعرق الليلي", "الحمى", "زيادة الوزن"],
+            answer: "زيادة الوزن",
+            level: "easy",
+            explanation: "زيادة الوزن ليست من أعراض اليرقان، بل قد يحدث فقدان للوزن."
+        },
+        {
+            text: "ما هو التنظير الكبسولي؟",
+            options: ["جهاز يستخدم لإجراء الجراحة في المعدة", "عملية تُستخدم فيها كاميرا لاسلكية دقيقة لرؤية الأمعاء الدقيقة", "اختبار دم للكشف عن الأمراض المعوية", "فحص بالأشعة السينية للقناة الهضمية"],
+            answer: "عملية تُستخدم فيها كاميرا لاسلكية دقيقة لرؤية الأمعاء الدقيقة",
+            level: "easy",
+            explanation: "كبسولة كاميرا لاسلكية تُبتلع لتصوير الأمعاء الدقيقة."
+        },
+        {
+            text: "حضر مريض يُدعى رامي إلى قسم الطوارئ وهو يشكو من آلام حادة في منطقة البطن، وقد لاحظ الفريق الطبي فقدانًا ملحوظًا في وزنه مع وجود دم في البراز. ما التشخيص الأكثر احتمالًا؟",
+            options: ["قرحة المعدة", "سرطان القولون", "التهاب الزائدة الدودية", "تليف الكبد"],
+            answer: "سرطان القولون",
+            level: "hard",
+            explanation: "فقدان الوزن غير المبرر ودم في البراز من علامات سرطان القولون."
+        },
+        {
+            text: "حضر المريض أحمد يشكو من ألم حاد في المعدة بعد تناول إيبوبروفين لفترات طويلة. إلى أي مجموعة دوائية ينتمي هذا الدواء؟",
+            options: ["مضادات حيوية", "مضادات التهاب", "مضادات الحموضة", "أدوية السكري"],
+            answer: "مضادات التهاب",
+            level: "easy",
+            explanation: "الإيبوبروفين مضاد للالتهاب غير ستيرويدي (NSAID)."
+        }
+    ];
+
+    // ===== نظام التشغيل التفاعلي =====
+    let activeQuestions = [...FULL_QUESTION_SET.slice(0,12)];
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let instantEnabled = true;
+    let examStartTime = Date.now();
+
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const qCountSelect = document.getElementById('questionCountSelect');
+    const difficultySelect = document.getElementById('difficultySelect');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+    const timeLimitSelect = document.getElementById('timeLimitSelect');
+
+    function filterQuestions() {
+        let maxCount = parseInt(qCountSelect.value, 10);
+        activeQuestions = FULL_QUESTION_SET.slice(0, maxCount);
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        currentIndex = 0;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+
+    function renderCurrentQuestion() {
+        if (!activeQuestions.length) return;
+        const q = activeQuestions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        let html = `<div class="question-counter"><span>السؤال ${currentIndex+1} / ${activeQuestions.length}</span><span class="difficulty-badge">${q.level === 'easy' ? 'سهل' : (q.level === 'hard' ? 'صعب' : 'متوسط')}</span></div>`;
+        
+        if (q.figure) {
+            html += `<div class="question-figure">`;
+            if (q.imageHtml) html += q.imageHtml;
+            else html += `<div class="figure-placeholder"><i class="fas fa-chart-simple"></i> شكل توضيحي</div><div class="fig-desc">${q.figDesc || ''}</div>`;
+            html += `</div>`;
+        }
+        html += `<div class="question-text">${q.text}</div><div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn' + (selected === opt ? ' selected' : '');
+            html += `<div class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct' : 'wrong'}"><strong>${isCorrect ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'}</strong><br>✔ الإجابة الصحيحة: ${q.answer}<br><span style="font-size:0.85rem;">📘 ${q.explanation}</span></div>`;
+        }
+        html += `<div class="nav-buttons"><button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}><i class="fas fa-arrow-right"></i> السابق</button><button class="nav-btn" id="nextBtn">التالي <i class="fas fa-arrow-left"></i></button></div>`;
+        examPanelDiv.innerHTML = html;
+        attachOptionEvents();
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if(currentIndex>0){currentIndex--; renderCurrentQuestion();}});
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if(currentIndex<activeQuestions.length-1){currentIndex++; renderCurrentQuestion();}});
+    }
+
+    function attachOptionEvents() {
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.removeEventListener('click', handleOptionClick);
+            btn.addEventListener('click', handleOptionClick);
+        });
+    }
+    function handleOptionClick(e) {
+        userAnswers[currentIndex] = e.currentTarget.dataset.opt;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+    function updateStatsDisplay() {
+        let totalAnswered = userAnswers.filter(a=>a!==null).length;
+        let correct = userAnswers.filter((ans,i)=> ans === activeQuestions[i]?.answer).length;
+        let percent = totalAnswered ? ((correct/totalAnswered)*100).toFixed(1) : 0;
+        let elapsed = Math.floor((Date.now() - examStartTime)/60000);
+        statsPanelDiv.innerHTML = `<div class="stats-card"><div class="stat-row"><span>✅ الإجابات الصحيحة</span><span>${correct}</span></div><div class="stat-row"><span>❌ الخاطئة</span><span>${totalAnswered-correct}</span></div><div class="stat-row"><span>📊 نسبة النجاح</span><span>${percent}%</span></div><div class="stat-row"><span>⏱️ الوقت</span><span>${elapsed} دقيقة</span></div><div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook"></i></a><a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a></div><div class="footer-note">أ. محمد بطاينة · الوحدة السابعة · الجهاز الهضمي</div></div>`;
+    }
+    function switchTab(tab) {
+        if(tab === 'exam') { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active'); renderCurrentQuestion(); }
+        else if(tab === 'stats') { examPanelDiv.style.display='none'; statsPanelDiv.style.display='block'; updateStatsDisplay(); tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active'); }
+        else { alert('استخدم القوائم أعلاه لتغيير الإعدادات.'); }
+    }
+    instantToggle.addEventListener('change', e=>{ instantEnabled=e.target.checked; renderCurrentQuestion(); });
+    qCountSelect.addEventListener('change', filterQuestions);
+    difficultySelect.addEventListener('change', filterQuestions);
+    tabExam.addEventListener('click',()=>switchTab('exam'));
+    tabStats.addEventListener('click',()=>switchTab('stats'));
+    tabSettings.addEventListener('click',()=>switchTab('settings'));
+    filterQuestions();
+    updateStatsDisplay();
+</script>
+</body>
+</html>
